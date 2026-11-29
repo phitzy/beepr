@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="d7ae8946-94bb-42bb-afbc-f1c8e854c07a" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/beepr.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/config/settings.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/database/db.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/database/models.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/abuseipdb.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/dns_enrichment.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/input_validator.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/models.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/report_gen.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/risk.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/shodan_client.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/virustotal.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/whois_lookup.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.000000000014969" />
+      <entry key="MS500" value="1.0108129774647658" />
+      <entry key="S2" value="2.779888217602845" />
+      <entry key="S5" value="6.790455265594868" />
+      <entry key="S10" value="9.753142256720817" />
+      <entry key="S30" value="16.299134173349735" />
+      <entry key="S60" value="26.972281742700147" />
+      <entry key="M2" value="48.34912553542996" />
+      <entry key="M5" value="97.76149820291295" />
+      <entry key="M10" value="147.86504590703615" />
+      <entry key="M15" value="188.30701334196056" />
+      <entry key="M30" value="281.08485099196474" />
+      <entry key="H1" value="378.17788749614664" />
+      <entry key="H2" value="451.8202398157572" />
+      <entry key="H4" value="497.6719722298459" />
+      <entry key="D1" value="541.5384425965996" />
+      <entry key="W1" value="549.6335320255537" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.6918781271844903E-186" />
+      <entry key="MS500" value="7.009286553576923E-38" />
+      <entry key="S2" value="5.145391844213562E-10" />
+      <entry key="S5" value="1.9256214371072823E-4" />
+      <entry key="S10" value="0.013916210955899871" />
+      <entry key="S30" value="0.278292382496358" />
+      <entry key="S60" value="0.8098306639877771" />
+      <entry key="M2" value="2.242430055121499" />
+      <entry key="M5" value="6.641065348820724" />
+      <entry key="M10" value="11.311648943385691" />
+      <entry key="M15" value="14.904767738944305" />
+      <entry key="M30" value="23.366053616617883" />
+      <entry key="H1" value="32.67360815524341" />
+      <entry key="H2" value="39.96042127734646" />
+      <entry key="H4" value="44.57350510674641" />
+      <entry key="D1" value="49.032819591663234" />
+      <entry key="W1" value="49.8602049657494" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.7872139881028608E-4" />
+      <entry key="MS500" value="0.18489857904457546" />
+      <entry key="S2" value="2.364734572467455" />
+      <entry key="S5" value="6.5692367646142475" />
+      <entry key="S10" value="9.638234504847427" />
+      <entry key="S30" value="16.488072187206157" />
+      <entry key="S60" value="27.687767800570253" />
+      <entry key="M2" value="50.49335245609507" />
+      <entry key="M5" value="104.31636534262515" />
+      <entry key="M10" value="159.1111755612758" />
+      <entry key="M15" value="203.15640449246143" />
+      <entry key="M30" value="304.4096114413027" />
+      <entry key="H1" value="410.823598520319" />
+      <entry key="H2" value="491.7639366672266" />
+      <entry key="H4" value="542.2362471577437" />
+      <entry key="D1" value="590.5695850778503" />
+      <entry key="W1" value="599.4934937417239" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MO0iKFbP1XqYSq20t4PJaJqCxh" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.virustotal.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Cyber\beepr" />
+      <recent name="D:\Cyber\beepr\src" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-34611be1ca5a-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.206" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="d7ae8946-94bb-42bb-afbc-f1c8e854c07a" name="Changes" comment="" />
+      <created>1795206433232</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795206433232</updated>
+      <workItem from="1795206434337" duration="4156000" />
+      <workItem from="1795921157082" duration="1525000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/beepr$virustotal.coverage" NAME="virustotal Coverage Results" MODIFIED="1795210414777" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/modules" />
+  </component>
+</project>
