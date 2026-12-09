@@ -18,7 +18,9 @@ dependencies = [
     "streamlit>=1.45",
     "pandas",
 ]
-authors = ["Sean Fitzgerald"]
+authors = [
+     { name = "Sean Fitzgerald", email = "phitzsean@gmail.com" }
+]
 
 [project.urls]
 Homepage = "https://github.com/phitzy/beepr"
