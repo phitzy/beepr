@@ -6,7 +6,7 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
-reports/*.egg-info/
+*.egg-info/
 build/
 dist/
 .streamlit/secrets.toml
