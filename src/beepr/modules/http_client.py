@@ -12,7 +12,7 @@ from typing import Any
 
 import requests
 
-from config import settings
+from beepr.config import settings
 
 
 class ProviderError(Exception):

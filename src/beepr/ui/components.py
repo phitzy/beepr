@@ -16,8 +16,8 @@ from typing import Any, Iterable
 
 import pandas as pd
 
-from modules.models import Investigation
-from modules.risk import INFRA_CAP
+from beepr.modules.models import Investigation
+from beepr.modules.risk import INFRA_CAP
 
 # Status palette (fixed, works on light and dark surfaces)
 STATUS = {
@@ -154,7 +154,7 @@ def evidence_frame(inv: Investigation) -> pd.DataFrame:
 
 
 def sources_frame(inv: Investigation) -> pd.DataFrame:
-    from modules.report_gen import summarize
+    from beepr.modules.report_gen import summarize
 
     rows = [
         {

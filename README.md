@@ -37,7 +37,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Create a file called `.env` in the project root with your API keys (see [API keys](#api-keys)):
+This installs the `beepr` command into the virtual environment. Create a file called `.env` in the project folder with your API keys (see [API keys](#api-keys) for other locations):
 
 ```ini
 VT_API_KEY=your-virustotal-key
@@ -48,8 +48,9 @@ SHODAN_API_KEY=your-shodan-key
 Then investigate something:
 
 ```bash
-python main.py lookup 8.8.8.8      # command line
-streamlit run app.py               # dashboard, opens http://localhost:8501
+beepr lookup 8.8.8.8      # command line
+beepr dashboard           # web dashboard, opens http://localhost:8501
+beepr --help              # all commands
 ```
 
 ---
@@ -71,26 +72,58 @@ streamlit run app.py               # dashboard, opens http://localhost:8501
    source .venv/bin/activate       # macOS / Linux
    ```
 
-2. Install the dependencies:
+2. Install Beepr. From the project folder:
 
    ```bash
    pip install -r requirements.txt
    ```
 
+   This is the same as `pip install -e ".[dev]"`. It installs the dependencies and an *editable* copy of Beepr, so changes to the source take effect immediately, plus the test tools. It also puts a `beepr` command on your path while the environment is active.
+
 3. Check that it runs (no API keys needed for this):
 
    ```bash
-   python main.py classify example.com
+   beepr --version
+   beepr classify example.com
    # domain
    ```
 
-Always activate the virtual environment before using Beepr in a new terminal.
+Activate the virtual environment in each new terminal before using `beepr`.
+
+**Installing for everyday use (optional).** To get a `beepr` command that works in any terminal without activating anything, install it with [pipx](https://pipx.pypa.io/) from inside the project folder:
+
+```bash
+pipx install .
+pipx install --force .     # after pulling changes, to update the installed copy
+```
+
+pipx installs a frozen copy, so put your API keys in the [per-user config file](#api-keys) rather than the project folder.
+
+**Running without installing.** From a source checkout, `python main.py <command>` and `streamlit run app.py` still work and behave like `beepr <command>` and `beepr dashboard`.
 
 ---
 
 ## API keys
 
-Beepr reads keys from a `.env` file in the project root (or from ordinary environment variables, which take precedence).
+Beepr reads API keys and [settings](#configuration) from environment variables, and from `.env` files in these places. If a value is set in more than one place, the higher one in this list wins:
+
+1. **Environment variables** set in your shell or system.
+2. **The file named by `BEEPR_ENV_FILE`**, e.g. `BEEPR_ENV_FILE=C:\secure\beepr.env`.
+3. **`.env` in the current folder**, or the nearest parent folder that has one. Useful for per-case or per-team keys.
+4. **Your per-user config file.** This is the best place for keys when `beepr` is installed with pipx or used from many folders:
+   - Windows: `%APPDATA%\beepr\.env` (e.g. `C:\Users\<you>\AppData\Roaming\beepr\.env`)
+   - macOS / Linux: `~/.config/beepr/.env` (or `$XDG_CONFIG_HOME/beepr/.env`)
+5. **`.env` in the project folder**, when running from a source checkout or editable install.
+
+Run **`beepr config`** to see which files were found, which keys are set, and where reports will be saved. It never prints key values.
+
+A `.env` file looks like this:
+
+```ini
+VT_API_KEY=your-virustotal-key
+ABUSEIPDB_API_KEY=your-abuseipdb-key
+SHODAN_API_KEY=your-shodan-key
+```
 
 | Variable | Provider | Used for | Get a key |
 |---|---|---|---|
@@ -110,7 +143,7 @@ WHOIS and DNS need no keys.
 
 ## Command-line usage
 
-All commands are run from the project root as `python main.py <command>`. Add `-h` to any command for its built-in help.
+Run `beepr <command>` from any folder. Add `-h` to any command for its built-in help (`beepr -h`, `beepr lookup -h`).
 
 ### Supported indicators
 
@@ -136,7 +169,7 @@ All applicable sources are queried in parallel; a typical lookup takes a few sec
 ### `lookup` – investigate one indicator
 
 ```bash
-python main.py lookup <indicator> [options]
+beepr lookup <indicator> [options]
 ```
 
 | Option | What it does |
@@ -145,17 +178,17 @@ python main.py lookup <indicator> [options]
 | `--notes "text"` | Attach analyst notes; they are included in reports and JSON |
 | `--skip <source>` | Don't query a source. Repeat for several: `--skip virustotal --skip shodan`. Sources: `virustotal`, `abuseipdb`, `shodan`, `whois`, `dns` |
 | `--report json\|csv\|pdf` | Also save a report file |
-| `--out <path>` | Where to save the report. Only used together with `--report`; default is `reports/beepr_<indicator>_<timestamp>.<format>` |
+| `--out <path>` | Where to save the report. Only used together with `--report`; default is `reports/beepr_<indicator>_<timestamp>.<format>` in the current folder |
 
 **Examples**
 
 ```bash
-python main.py lookup 203.0.113.66
-python main.py lookup https://login-example.test/verify --notes "Phishing email, ticket 4411"
-python main.py lookup 203.0.113.66 --report pdf
-python main.py lookup 203.0.113.66 --report pdf --out C:\cases\4411\ip-report.pdf
-python main.py lookup evil.example --json > evil.json
-python main.py lookup intranet.corp.local --skip virustotal
+beepr lookup 203.0.113.66
+beepr lookup https://login-example.test/verify --notes "Phishing email, ticket 4411"
+beepr lookup 203.0.113.66 --report pdf
+beepr lookup 203.0.113.66 --report pdf --out C:\cases\4411\ip-report.pdf
+beepr lookup evil.example --json > evil.json
+beepr lookup intranet.corp.local --skip virustotal
 ```
 
 **Example output** (abridged sample data)
@@ -192,7 +225,7 @@ How to read it:
 ### `bulk` – investigate a list
 
 ```bash
-python main.py bulk <file> [--skip <source>] [--report json|csv|pdf] [--out <path>]
+beepr bulk <file> [--skip <source>] [--report json|csv|pdf] [--out <path>]
 ```
 
 The file can be:
@@ -232,11 +265,40 @@ evil.example,proxy,newly seen
 ### `classify` – check an indicator's type (offline)
 
 ```bash
-python main.py classify 44d88612fea8a8f36de82e1278abb02f
+beepr classify 44d88612fea8a8f36de82e1278abb02f
 # md5
 ```
 
 Prints `ip`, `domain`, `url`, `md5`, `sha1`, `sha256` or `unknown`. No API calls are made, so this is a safe way to test input before a lookup.
+
+### `config` – check your setup
+
+```bash
+beepr config
+```
+
+```text
+API keys:
+  VT_API_KEY         set
+  ABUSEIPDB_API_KEY  set
+  SHODAN_API_KEY     missing
+.env files (highest priority first):
+  not found  C:\Users\you\AppData\Roaming\beepr\.env
+  loaded     D:\tools\beepr\.env
+Per-user config file : C:\Users\you\AppData\Roaming\beepr\.env
+Reports directory    : C:\cases\4411\reports
+HTTP timeout/retries : 20s / 2
+```
+
+Shows which API keys are set (never their values), which `.env` files were found, and where reports will be written. Run this first when a source shows as *skipped* or keys aren't being picked up.
+
+### `dashboard` – start the web interface
+
+```bash
+beepr dashboard [--port 8501] [--host 127.0.0.1] [--no-browser]
+```
+
+See [Dashboard](#dashboard).
 
 ### Exit codes
 
@@ -249,7 +311,7 @@ Prints `ip`, `domain`, `url`, `md5`, `sha1`, `sha256` or `unknown`. No API calls
 Scripting example (PowerShell):
 
 ```powershell
-$r = python main.py lookup 203.0.113.66 --json | ConvertFrom-Json
+$r = beepr lookup 203.0.113.66 --json | ConvertFrom-Json
 if ($r.risk_level -in 'High','Critical') { Write-Host "Escalate: $($r.rationale[0])" }
 ```
 
@@ -258,12 +320,20 @@ if ($r.risk_level -in 'High','Critical') { Write-Host "Escalate: $($r.rationale[
 ## Dashboard
 
 ```bash
-streamlit run app.py
+beepr dashboard
 ```
 
 Your browser opens at **http://localhost:8501**. Stop the server with `Ctrl+C` in the terminal.
 
-The dashboard only accepts connections from your own machine (`address = "127.0.0.1"` in `.streamlit/config.toml`). It runs lookups with your API keys, so think before changing that to share it on a network.
+| Option | What it does |
+|---|---|
+| `--port <n>` | Serve on another port (default 8501), e.g. if 8501 is taken |
+| `--host <address>` | Network address to listen on (default `127.0.0.1`, this machine only) |
+| `--no-browser` | Don't open a browser window automatically |
+
+By default the dashboard only accepts connections from your own machine. It runs lookups with **your** API keys, so think before using `--host 0.0.0.0` to share it on a network: anyone who can reach it can use your quota, and the dashboard has no login.
+
+API keys and settings are found the same way as for the CLI (see [API keys](#api-keys)), relative to the folder you start it from.
 
 ### Sidebar: sources
 
@@ -380,7 +450,7 @@ Every evidence item records **when the provider observed it**: VirusTotal's last
 
 - **CLI**: `--report <format>` (and optionally `--out <path>`). Bulk runs always write a report (CSV by default).
 - **Dashboard**: download buttons under each investigation, under bulk results and in History.
-- Default location: `reports/` in the project folder, named `beepr_<indicator>_<UTC timestamp>.<format>` (or `beepr_bulk_<count>_...` for several). The folder is created if needed and is git-ignored.
+- Default location: a `reports/` folder inside the folder you run `beepr` from (change it with `BEEPR_REPORTS_DIR`), named `beepr_<indicator>_<UTC timestamp>.<format>` (or `beepr_bulk_<count>_...` for several). The folder is created if needed. `beepr config` shows the current location.
 
 Reports can contain sensitive indicators and notes. Store and share them according to your organisation's rules.
 
@@ -388,16 +458,17 @@ Reports can contain sensitive indicators and notes. Store and share them accordi
 
 ## Configuration
 
-Optional settings, set in `.env` or as environment variables:
+Optional settings. Set them as environment variables or in any `.env` file Beepr loads (see [API keys](#api-keys) for the locations and priority order):
 
 | Variable | Default | Purpose |
 |---|---|---|
 | `BEEPR_HTTP_TIMEOUT` | `20` | Seconds to wait for each provider API request |
 | `BEEPR_HTTP_RETRIES` | `2` | Retries for timeouts, connection errors and provider 5xx errors (rate limits are not retried) |
 | `ABUSEIPDB_MAX_AGE_DAYS` | `90` | How many days of AbuseIPDB reports to consider |
-| `BEEPR_REPORTS_DIR` | `reports/` | Default folder for saved reports |
+| `BEEPR_REPORTS_DIR` | `./reports` | Default folder for saved reports (relative paths are relative to where you run `beepr`) |
+| `BEEPR_ENV_FILE` | *(unset)* | Path to an extra `.env` file to load first. Must be set as a real environment variable, not inside a `.env` file |
 
-Dashboard settings (port, theme, network address) live in `.streamlit/config.toml`; see the Streamlit documentation. Use a different port for a single run with `streamlit run app.py --server.port 8600`.
+Dashboard port, address and browser options are flags on `beepr dashboard`. When you run `streamlit run app.py` from a source checkout, Streamlit reads `.streamlit/config.toml` in the project folder instead.
 
 ---
 
@@ -415,16 +486,18 @@ Dashboard settings (port, theme, network address) live in `.streamlit/config.tom
 
 | Symptom | Cause and fix |
 |---|---|
-| `AuthError: ... API key rejected (HTTP 401)` | The key is wrong, expired or revoked. Check for extra spaces or quotes in `.env`, copy it again from the provider's site, and make sure `.env` is in the project root |
+| `beepr: command not found` / `'beepr' is not recognized` | The virtual environment isn't active (`.venv\Scripts\activate`), or Beepr isn't installed (`pip install -r requirements.txt`). With pipx, run `pipx ensurepath` and open a new terminal |
+| `AuthError: ... API key rejected (HTTP 401)` | The key is wrong, expired or revoked. Check for extra spaces or quotes in `.env` and copy it again from the provider's site. Run `beepr config` to check which `.env` file is being used. A key set in an environment variable overrides any `.env` file |
 | `... rate limit exceeded (HTTP 429)` | Free-tier quota used up. Wait a minute (VirusTotal) or until the daily reset, add a pause in dashboard bulk runs, or use a paid key |
-| `... not set in environment / .env` (status *skipped*) | No key configured for that source. Add it to `.env` and restart the CLI command or dashboard |
+| `... not set in environment / .env` (status *skipped*) | No key found for that source. Run `beepr config` to see where Beepr is looking, add the key to one of those files, and restart the dashboard if it's running |
 | `request timed out` / `connection failed` | Network, proxy or firewall is blocking the provider. Try again; raise `BEEPR_HTTP_TIMEOUT` for slow links |
 | WHOIS *failed* or *no record* | Some registries rate-limit or hide WHOIS data, and some TLDs aren't supported. Outbound TCP port 43 may be blocked. This only affects domain age and context, not reputation |
 | DNS shows nothing | The domain doesn't resolve (it may be taken down), or your resolver blocks it (some corporate DNS filters malicious domains). Not resolving is not counted as evidence |
-| `Error: Could not classify indicator` | Not a supported format. Check for defanging (`[.]`, `hxxp`), stray spaces or quotes, or a URL without `http://`/`https://`. Test with `python main.py classify <value>` |
-| `ModuleNotFoundError` | The virtual environment isn't active, or the dependencies aren't installed. Activate `.venv` and run `pip install -r requirements.txt` |
+| `Error: Could not classify indicator` | Not a supported format. Check for defanging (`[.]`, `hxxp`), stray spaces or quotes, or a URL without `http://`/`https://`. Test with `beepr classify <value>` |
+| `ModuleNotFoundError` | The virtual environment isn't active, or Beepr isn't installed. Activate `.venv` and run `pip install -r requirements.txt` |
+| Reports end up in an unexpected folder | They go to `reports/` under the folder you ran `beepr` from. Use `--out`, or set `BEEPR_REPORTS_DIR` for a fixed location |
 | Garbled characters (`�`) in CLI output on Windows | The console isn't using UTF-8. Use Windows Terminal, or run `set PYTHONIOENCODING=utf-8` (cmd) / `$env:PYTHONIOENCODING="utf-8"` (PowerShell) |
-| `Port 8501 is already in use` | Another Streamlit app is running. Stop it, or use `streamlit run app.py --server.port 8600` |
+| `Port 8501 is already in use` | Another dashboard or Streamlit app is running. Stop it, or use `beepr dashboard --port 8600` |
 | Dashboard history disappeared | History lives in the browser session; refreshing the page or restarting the server clears it. Download reports to keep results |
 | Low confidence on everything | Usually the VirusTotal/AbuseIPDB keys are missing or rejected. Look at the **Sources** section of any result |
 
@@ -442,19 +515,23 @@ python -m pytest
 
 | Path | Role |
 |---|---|
-| `main.py` | Command-line interface |
-| `app.py` | Streamlit dashboard |
-| `src/modules/enrichment.py` | Pipeline: classify → run applicable providers in parallel → score |
-| `src/modules/virustotal.py`, `abuseipdb.py`, `shodan_client.py` | Provider clients (lookup + normalise) |
-| `src/modules/whois_dns.py`, `dns_enrichment.py` | WHOIS, forward DNS, reverse DNS |
-| `src/modules/http_client.py` | Shared HTTP: retries, timeouts, rate-limit/auth/not-found handling |
-| `src/modules/risk.py` | Scoring and correlation engine |
-| `src/modules/report_gen.py` | JSON / CSV / PDF export |
-| `src/modules/input_validator.py` | Indicator classification and list parsing |
-| `src/modules/models.py` | Indicator, EnrichmentResult and Investigation data classes |
-| `src/ui/components.py` | Dashboard display helpers (pure functions, unit-tested) |
-| `src/config/settings.py` | Configuration and API-key loading |
+| `pyproject.toml` | Package metadata, dependencies and the `beepr` command entry point |
+| `src/beepr/cli.py` | Command-line interface (`beepr`) |
+| `src/beepr/dashboard.py` | Streamlit dashboard (`beepr dashboard`) |
+| `main.py`, `app.py` | Shims for running from a checkout without installing |
+| `src/beepr/modules/enrichment.py` | Pipeline: classify → run applicable providers in parallel → score |
+| `src/beepr/modules/virustotal.py`, `abuseipdb.py`, `shodan_client.py` | Provider clients (lookup + normalise) |
+| `src/beepr/modules/whois_dns.py`, `dns_enrichment.py` | WHOIS, forward DNS, reverse DNS |
+| `src/beepr/modules/http_client.py` | Shared HTTP: retries, timeouts, rate-limit/auth/not-found handling |
+| `src/beepr/modules/risk.py` | Scoring and correlation engine |
+| `src/beepr/modules/report_gen.py` | JSON / CSV / PDF export |
+| `src/beepr/modules/input_validator.py` | Indicator classification and list parsing |
+| `src/beepr/modules/models.py` | Indicator, EnrichmentResult and Investigation data classes |
+| `src/beepr/ui/components.py` | Dashboard display helpers (pure functions, unit-tested) |
+| `src/beepr/config/settings.py` | Configuration and API-key loading |
 | `tests/` | Test suite |
+
+Add dependencies in `pyproject.toml` (not `requirements.txt`, which just installs the project). The version number lives in `src/beepr/__init__.py`.
 
 To add a provider: write a client module with a lookup function and an `extract_*` normaliser, register it in `PROVIDERS` in `enrichment.py`, and add an evidence extractor to `EXTRACTORS` in `risk.py`.
 

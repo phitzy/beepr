@@ -1,0 +1,11 @@
+python-dotenv
+requests
+click>=8.1
+python-whois
+dnspython>=2.0
+reportlab
+streamlit>=1.45
+pandas
+
+[dev]
+pytest

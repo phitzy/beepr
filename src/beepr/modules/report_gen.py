@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-from modules.models import Investigation
+from beepr.modules.models import Investigation
 
 FORMATS = ("json", "csv", "pdf")
 
@@ -215,7 +215,7 @@ def write_report(
     path: str | Path | None = None,
     directory: str | Path | None = None,
 ) -> Path:
-    from config import settings
+    from beepr.config import settings
 
     items = _as_list(invs)
     if path is None:

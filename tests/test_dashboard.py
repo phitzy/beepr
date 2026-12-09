@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from modules import enrichment
-from modules.input_validator import parse_indicator_list
-from ui import components as ui
+from beepr.modules import enrichment
+from beepr.modules.input_validator import parse_indicator_list
+from beepr.ui import components as ui
 
-APP = str(Path(__file__).resolve().parents[1] / "app.py")
+APP = str(Path(__file__).resolve().parents[1] / "src" / "beepr" / "dashboard.py")
 
 
 @pytest.fixture

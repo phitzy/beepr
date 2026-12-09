@@ -5,8 +5,8 @@ import json
 import pytest
 from click.testing import CliRunner
 
-from modules import enrichment, report_gen
-from modules.http_client import NotFound, RateLimited
+from beepr.modules import enrichment, report_gen
+from beepr.modules.http_client import NotFound, RateLimited
 
 
 @pytest.fixture
@@ -73,7 +73,7 @@ def test_reports(fake_providers, tmp_path):
 
 
 def test_cli_lookup_and_bulk(fake_providers, tmp_path):
-    import main
+    from beepr import cli as main
 
     runner = CliRunner()
     res = runner.invoke(main.cli, ["lookup", "1.2.3.4", "--json"])

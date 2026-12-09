@@ -3,8 +3,8 @@ import base64
 import pytest
 import requests
 
-from modules import abuseipdb, http_client, shodan_client, virustotal
-from modules.input_validator import classify_indicator
+from beepr.modules import abuseipdb, http_client, shodan_client, virustotal
+from beepr.modules.input_validator import classify_indicator
 
 
 class FakeResp:

@@ -12,8 +12,8 @@ import base64
 from datetime import datetime, timezone
 from typing import Any
 
-from config import settings
-from modules.http_client import MissingAPIKey, get_json
+from beepr.config import settings
+from beepr.modules.http_client import MissingAPIKey, get_json
 
 BASE_URL = "https://www.virustotal.com/api/v3"
 SOURCE = "virustotal"

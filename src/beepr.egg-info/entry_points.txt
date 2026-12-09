@@ -1,0 +1,2 @@
+[console_scripts]
+beepr = beepr.cli:main

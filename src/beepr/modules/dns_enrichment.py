@@ -13,7 +13,7 @@ import dns.exception
 import dns.resolver
 import dns.reversename
 
-from modules import whois_dns
+from beepr.modules import whois_dns
 
 
 def reverse_lookup(ip: str) -> list[str]:

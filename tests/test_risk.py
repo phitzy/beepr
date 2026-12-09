@@ -1,5 +1,5 @@
-from modules.models import EnrichmentResult
-from modules.risk import INFRA_CAP, score_enrichments
+from beepr.modules.models import EnrichmentResult
+from beepr.modules.risk import INFRA_CAP, score_enrichments
 
 
 def ok(source, **data):

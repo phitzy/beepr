@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beepr"
+dynamic = ["version"]
+description = "Threat-intelligence enrichment and risk scoring for IPs, domains, URLs and file hashes"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "python-dotenv",
+    "requests",
+    "click>=8.1",
+    "python-whois",
+    "dnspython>=2.0",
+    "reportlab",
+    "streamlit>=1.45",
+    "pandas",
+]
+authors = ["Sean Fitzgerald"]
+
+[project.urls]
+Homepage = "https://github.com/phitzy/beepr"
+Issues = "https://github.com/phitzy/beepr/issues"
+Git = "https://github.com/phitzy/beepr.git"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+beepr = "beepr.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "beepr.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

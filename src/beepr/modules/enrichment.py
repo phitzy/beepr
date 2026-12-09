@@ -10,10 +10,10 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable
 
-from modules import abuseipdb, dns_enrichment, shodan_client, virustotal, whois_dns
-from modules.http_client import MissingAPIKey, NotFound
-from modules.input_validator import classify_indicator
-from modules.models import (
+from beepr.modules import abuseipdb, dns_enrichment, shodan_client, virustotal, whois_dns
+from beepr.modules.http_client import MissingAPIKey, NotFound
+from beepr.modules.input_validator import classify_indicator
+from beepr.modules.models import (
     STATUS_ERROR,
     STATUS_NOT_FOUND,
     STATUS_OK,
@@ -22,7 +22,7 @@ from modules.models import (
     Indicator,
     Investigation,
 )
-from modules.risk import score_enrichments
+from beepr.modules.risk import score_enrichments
 
 
 def _vt(value: str, itype: str) -> dict[str, Any]:

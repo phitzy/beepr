@@ -1,9 +1,3 @@
-python-dotenv
-requests
-click
-python-whois
-dnspython
-reportlab
-streamlit>=1.45
-pandas
-pytest
+# Installs Beepr (editable) with its dependencies and the `beepr` command.
+# Dependencies themselves are declared in pyproject.toml.
+-e .[dev]

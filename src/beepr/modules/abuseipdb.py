@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from config import settings
-from modules.http_client import MissingAPIKey, get_json
+from beepr.config import settings
+from beepr.modules.http_client import MissingAPIKey, get_json
 
 BASE_URL = "https://api.abuseipdb.com/api/v2"
 SOURCE = "abuseipdb"
