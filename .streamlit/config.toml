@@ -1,0 +1,11 @@
+[theme]
+# Neutral accent: red/orange/yellow/green are reserved for risk levels.
+primaryColor = "#2b84e6"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+# Bind to this machine only; change deliberately if the dashboard 
+#                               should be shared on a network.
+address = "127.0.0.1"

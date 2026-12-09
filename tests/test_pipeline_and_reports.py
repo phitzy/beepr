@@ -88,4 +88,4 @@ def test_cli_lookup_and_bulk(fake_providers, tmp_path):
     out = tmp_path / "out.csv"
     res = runner.invoke(main.cli, ["bulk", str(src), "--out", str(out)])
     assert res.exit_code == 0, res.output
-    assert len(list(csv.DictReader(out.open()))) == 2  # de-duplicated
+    assert len(list(csv.DictReader(io.StringIO(out.read_text())))) == 2  # de-duplicated

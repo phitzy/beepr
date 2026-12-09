@@ -4,4 +4,6 @@ click
 python-whois
 dnspython
 reportlab
+streamlit>=1.45
+pandas
 pytest

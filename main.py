@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import csv
 import json
 import sys
 from pathlib import Path
@@ -15,7 +14,7 @@ import click
 
 from modules import report_gen
 from modules.enrichment import PROVIDERS, investigate
-from modules.input_validator import classify_indicator
+from modules.input_validator import classify_indicator, parse_indicator_list
 from modules.models import Investigation
 
 SOURCE_CHOICES = click.Choice(sorted(PROVIDERS), case_sensitive=False)
@@ -95,23 +94,9 @@ def lookup(indicator: str, as_json: bool, notes: str, no_vt: bool,
 
 def _read_indicators(path: Path) -> list[str]:
     """Read indicators from a .txt (one per line) or .csv (column 'indicator' or first column)."""
-    text = path.read_text(encoding="utf-8-sig")
-    if path.suffix.lower() == ".csv":
-        rows = list(csv.reader(text.splitlines()))
-        if not rows:
-            return []
-        header = [h.strip().lower() for h in rows[0]]
-        col = header.index("indicator") if "indicator" in header else 0
-        start = 1 if "indicator" in header or classify_indicator(rows[0][0]) == "unknown" else 0
-        values = [r[col] for r in rows[start:] if len(r) > col]
-    else:
-        values = text.splitlines()
-    seen: dict[str, None] = {}
-    for v in values:
-        v = v.strip()
-        if v and not v.startswith("#"):
-            seen.setdefault(v, None)
-    return list(seen)
+    return parse_indicator_list(
+        path.read_text(encoding="utf-8-sig"), is_csv=path.suffix.lower() == ".csv"
+    )
 
 
 @cli.command("bulk")

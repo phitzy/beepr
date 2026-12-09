@@ -84,7 +84,17 @@ python main.py lookup 1.2.3.4 --report pdf --notes "FW alert #123"
 python main.py lookup internal.corp --skip virustotal  # don't send confidential IOCs to VT
 python main.py bulk iocs.csv --report csv           # .txt (one per line) or .csv ("indicator" column)
 python -m pytest                                    # tests (no network)
+
+streamlit run app.py                                # dashboard at http://localhost:8501
 ```
+
+### Dashboard
+
+- **Investigate** – one indicator: risk score and level, confidence, the reasons behind every point, an evidence table with timestamps, infrastructure/geo context, per-source status, analyst notes, and JSON/CSV/PDF downloads.
+- **Bulk analysis** – upload a .csv/.txt or paste a list; results are ranked by score with per-level counts. Use the pause setting to stay under free-tier rate limits (VirusTotal: 4/min).
+- **History** – every investigation in the current browser session (SQLite persistence is on the roadmap).
+- Sources can be switched off in the sidebar (e.g. untick VirusTotal for confidential indicators).
+- Deep link: `http://localhost:8501/?q=<indicator>` runs a lookup straight away (handy from a SIEM alert).
 
 Reports are written to `reports/` unless `--out` is given.
 
@@ -98,6 +108,7 @@ Reports are written to `reports/` unless `--out` is given.
 | `modules/http_client.py` | Shared HTTP: retries, timeouts, rate-limit / auth / not-found mapping |
 | `modules/risk.py` | Scoring + correlation engine |
 | `modules/report_gen.py` | JSON / CSV / PDF export |
+| `app.py`, `ui/components.py` | Streamlit dashboard and its (testable) display helpers |
 
 ## How scoring works
 
