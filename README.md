@@ -71,3 +71,40 @@ Once the basic application works, consider adding these features:
 - Confidence scoring: Distinguish between strong evidence and weak indicators.
 
 <b>For Shodan, start with its passive host lookup API rather than active scanning. Its documentation explains host lookups and available infrastructure metadata</b>
+
+# Usage
+
+```bash
+pip install -r requirements.txt
+# .env: VT_API_KEY, SHODAN_API_KEY, ABUSEIPDB_API_KEY (any missing key = that source is skipped)
+
+python main.py lookup 8.8.8.8                       # human-readable verdict + reasons
+python main.py lookup evil.example --json           # full investigation as JSON
+python main.py lookup 1.2.3.4 --report pdf --notes "FW alert #123"
+python main.py lookup internal.corp --skip virustotal  # don't send confidential IOCs to VT
+python main.py bulk iocs.csv --report csv           # .txt (one per line) or .csv ("indicator" column)
+python -m pytest                                    # tests (no network)
+```
+
+Reports are written to `reports/` unless `--out` is given.
+
+## Layout
+
+| Module | Role |
+|---|---|
+| `modules/enrichment.py` | Pipeline: classify → run applicable providers in parallel → score |
+| `modules/virustotal.py`, `abuseipdb.py`, `shodan_client.py` | Reputation / infrastructure providers (lookup + normalize) |
+| `modules/whois_dns.py`, `dns_enrichment.py` | WHOIS, forward DNS, reverse DNS |
+| `modules/http_client.py` | Shared HTTP: retries, timeouts, rate-limit / auth / not-found mapping |
+| `modules/risk.py` | Scoring + correlation engine |
+| `modules/report_gen.py` | JSON / CSV / PDF export |
+
+## How scoring works
+
+Each provider result is turned into *evidence items* (`malicious`, `infrastructure` or `mitigating`), each with a key, points, sources and a timestamp.
+
+- Same finding from several sources (e.g. Tor from AbuseIPDB and Shodan) is merged and counted once.
+- Infrastructure findings (exposed ports, CVEs, young domain, Tor) are capped at 20 points, so they alone stay **Low**.
+- Two or more independent sources with malicious evidence add a +10 corroboration bonus.
+- Failed / skipped / rate-limited providers never add points; they lower **confidence** instead.
+- Levels: Low < 25 ≤ Medium < 50 ≤ High < 75 ≤ Critical.

@@ -6,7 +6,7 @@ DNS:   A, AAAA, MX, NS, TXT records.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import urlparse
 
@@ -79,7 +79,7 @@ def whois_lookup(domain_or_ip: str) -> dict[str, Any]:
             if created.tzinfo:
                 now = datetime.now(created.tzinfo)
             else:
-                now = datetime.utcnow()
+                now = datetime.now(timezone.utc).replace(tzinfo=None)
             age_days = (now - created).days
         except (ValueError, TypeError):
             age_days = None

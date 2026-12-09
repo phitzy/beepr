@@ -1,6 +1,7 @@
-
 python-dotenv
 requests
 click
 python-whois
 dnspython
+reportlab
+pytest
